@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Aakar Floors & Decor — Floors, Mats & Surfaces | Thane</title>
+<meta name="description" content="Wooden, SPC, PVC & rubber mats, carpets, artificial grass, wallpaper, glass film & WPC decking. 25+ years. 4.9★ on Google. Free on-site quotation across Thane, Mumbai & Pune.">
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@500;700;800&family=Inter:wght@400;500;600&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+<style>
+:root{--bg:#0e0b08;--ink:#f3eadb;--mut:#a89a86;--oak:#d39a5b;--hot:#ff6a2b;--line:rgba(243,234,219,.12)}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--ink);font-family:Inter,sans-serif;overflow-x:hidden;cursor:none}
+a{color:inherit;text-decoration:none}
+img{display:block;width:100%;height:100%;object-fit:cover}
+.serif{font-family:'Instrument Serif',serif;font-style:italic;font-weight:400}
+#cur,#dot{position:fixed;top:0;left:0;pointer-events:none;z-index:100;border-radius:50%}
+#cur{width:42px;height:42px;border:1px solid var(--oak);transition:width .3s,height .3s,background .3s;display:grid;place-items:center;font:600 11px Syne;color:var(--bg)}
+#dot{width:6px;height:6px;background:var(--oak)}
+#cur.big{width:96px;height:96px;background:var(--oak)}
+@media(hover:none){#cur,#dot{display:none}body{cursor:auto}}
+#load{position:fixed;inset:0;z-index:200;display:flex;flex-direction:column}
+#load .pl{flex:1;background:linear-gradient(90deg,#6b4428,#9b6a3f,#6b4428);border-bottom:2px solid #2a1a0e;transform-origin:left}
+#load .pl:nth-child(even){background:linear-gradient(90deg,#8d5d35,#b07b47,#7a4f2d)}
+#load .txt{position:absolute;inset:0;display:grid;place-items:center;font:800 clamp(40px,10vw,140px) Syne;letter-spacing:-.04em;color:var(--ink);mix-blend-mode:difference}
+#load .cnt{position:absolute;right:30px;bottom:24px;font:700 18px Syne}
+nav{position:fixed;top:0;left:0;right:0;z-index:50;display:flex;justify-content:space-between;align-items:center;padding:22px 4vw;mix-blend-mode:difference}
+.logo{font:800 22px Syne;letter-spacing:-.03em}
+.nl{display:flex;gap:30px;font-size:14px}
+.pill{border:1px solid var(--ink);padding:10px 20px;border-radius:99px;font-weight:600;font-size:14px;display:inline-block}
+.hero{height:100vh;min-height:640px;position:relative;overflow:hidden;display:flex;align-items:flex-end;padding:0 4vw 6vh}
+.hero-bg{position:absolute;inset:-10%;z-index:0}
+.hero-bg img{filter:brightness(.42) saturate(1.1)}
+.hero-grid{position:absolute;inset:0;z-index:1;display:grid;grid-template-columns:repeat(8,1fr);grid-template-rows:repeat(5,1fr);pointer-events:none}
+.hero-grid i{background:var(--bg)}
+.hero h1{position:relative;z-index:2;font:800 clamp(56px,13vw,220px)/.84 Syne;letter-spacing:-.055em;text-transform:uppercase}
+.hero h1 .ln{display:block;overflow:hidden}
+.hero h1 .ln span{display:inline-block}
+.hero h1 .serif{text-transform:none;color:var(--oak);letter-spacing:-.02em}
+.hero-side{position:absolute;z-index:2;right:4vw;bottom:7vh;max-width:330px;text-align:right}
+.hero-side p{color:var(--mut);margin-bottom:18px;font-size:15px;line-height:1.6}
+.rate{display:inline-flex;gap:10px;align-items:center;background:rgba(255,255,255,.08);backdrop-filter:blur(10px);padding:8px 16px;border-radius:99px;font-size:13px;margin-bottom:14px}
+.rate b{color:#ffc24a}
+.scroll-ind{position:absolute;left:50%;bottom:22px;z-index:2;width:1px;height:60px;background:var(--line);overflow:hidden}
+.scroll-ind::after{content:"";position:absolute;left:0;top:-60px;width:1px;height:60px;background:var(--oak);animation:sd 1.8s infinite}
+@keyframes sd{to{top:60px}}
+.mq{overflow:hidden;padding:26px 0;background:var(--oak);color:var(--bg)}
+.mq .tr{display:flex;gap:50px;width:max-content;animation:mq 28s linear infinite;font:800 clamp(32px,5vw,64px) Syne;letter-spacing:-.03em;text-transform:uppercase;white-space:nowrap}
+.mq .tr span::after{content:"✦";margin-left:50px}
+@keyframes mq{to{transform:translateX(-50%)}}
+section{position:relative}
+.pad{padding:16vh 4vw}
+.eb{font:600 12px Inter;letter-spacing:.2em;text-transform:uppercase;color:var(--oak);display:block;margin-bottom:20px}
+.big{font:700 clamp(36px,6vw,92px)/.95 Syne;letter-spacing:-.045em}
+.intro p{font:500 clamp(28px,4.2vw,64px)/1.12 Syne;letter-spacing:-.03em;max-width:1300px}
+.intro .w{opacity:.14}
+.intro .serif{color:var(--oak)}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid var(--line)}
+.st{padding:50px 4vw 50px 0;border-right:1px solid var(--line)}
+.st:last-child{border:0}
+.st b{font:800 clamp(52px,7vw,110px)/1 Syne;letter-spacing:-.05em;display:block}
+.st small{color:var(--mut);font-size:14px}
+.hz{height:100vh;overflow:hidden;display:flex;align-items:center}
+.hz-track{display:flex;gap:3vw;padding-left:4vw;will-change:transform}
+.hz-head{flex:0 0 32vw;display:flex;flex-direction:column;justify-content:center}
+.card{flex:0 0 clamp(280px,30vw,460px);height:68vh;position:relative;border-radius:22px;overflow:hidden}
+.card .im{position:absolute;inset:0;overflow:hidden}
+.card .im img{transform:scale(1.25);transition:transform 1.2s cubic-bezier(.2,.8,.2,1)}
+.card:hover .im img{transform:scale(1.05)}
+.card .ov{position:absolute;inset:0;background:linear-gradient(transparent 40%,rgba(10,7,4,.9))}
+.card .tx{position:absolute;left:26px;right:26px;bottom:26px}
+.card .no{position:absolute;top:22px;left:26px;font:700 14px Syne;color:var(--oak)}
+.card h3{font:700 clamp(26px,2.6vw,40px)/1 Syne;letter-spacing:-.03em;margin-bottom:8px}
+.card p{color:#cdbfa9;font-size:14px}
+.card .tag{position:absolute;top:20px;right:20px;background:var(--hot);color:#fff;font:700 11px Syne;padding:6px 12px;border-radius:99px;letter-spacing:.1em}
+.mats{display:grid;grid-template-columns:1fr 1fr;gap:4vw;align-items:center}
+.mats .imgs{position:relative;height:80vh}
+.mats .imgs .a,.mats .imgs .b{position:absolute;border-radius:22px;overflow:hidden}
+.mats .imgs .a{inset:0 20% 15% 0}
+.mats .imgs .b{inset:45% 0 0 40%;border:8px solid var(--bg)}
+.mats ul{list-style:none;margin-top:36px;border-top:1px solid var(--line)}
+.mats li{display:flex;justify-content:space-between;padding:20px 0;border-bottom:1px solid var(--line);font:600 20px Syne;transition:padding .3s,color .3s}
+.mats li:hover{padding-left:16px;color:var(--oak)}
+.mats li span{color:var(--mut);font:400 14px Inter}
+.reveal-img{clip-path:inset(100% 0 0 0)}
+.rv-wrap{overflow:hidden;padding:20px 0}
+.rv-row{display:flex;gap:22px;width:max-content;animation:mq 60s linear infinite}
+.rv-row.rev{animation-direction:reverse;animation-duration:70s;margin-top:22px}
+.rv-wrap:hover .rv-row{animation-play-state:paused}
+.rc{width:380px;flex:0 0 auto;background:#17120d;border:1px solid var(--line);border-radius:20px;padding:28px;display:flex;flex-direction:column;gap:18px}
+.rc.hl{background:var(--oak);color:var(--bg);border:0}
+.rc.hl .who small{color:#4a3018}
+.rc q{font:400 22px/1.3 'Instrument Serif';quotes:none}
+.rc .s{color:#ffc24a;letter-spacing:3px;font-size:14px}
+.rc.hl .s{color:var(--bg)}
+.who{display:flex;gap:12px;align-items:center;margin-top:auto}
+.av{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;font:700 16px Syne;background:#2b2118;color:var(--oak)}
+.rc.hl .av{background:var(--bg)}
+.who small{display:block;color:var(--mut);font-size:12px}
+.feat{display:grid;grid-template-columns:1.3fr 1fr;gap:4vw;align-items:end;margin-bottom:8vh}
+.feat blockquote{font:400 clamp(28px,3.4vw,52px)/1.15 'Instrument Serif'}
+.feat blockquote em{color:var(--oak)}
+.gbig{text-align:right}
+.gbig b{font:800 clamp(90px,14vw,220px)/.8 Syne;letter-spacing:-.06em;display:block}
+.gbig div{color:#ffc24a;font-size:28px;letter-spacing:6px}
+.cl{overflow:hidden;padding:40px 0;border-block:1px solid var(--line)}
+.cl .tr{display:flex;gap:30px;width:max-content;animation:mq 40s linear infinite}
+.cl .lg{width:150px;height:90px;background:#fff;border-radius:14px;padding:12px;flex:0 0 auto}
+.cl .lg img{object-fit:contain;filter:grayscale(1);transition:filter .3s}
+.cl .lg:hover img{filter:none}
+.proc{display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid var(--line)}
+.ps{padding:40px 30px 40px 0;border-right:1px solid var(--line);margin-right:30px}
+.ps:last-child{border:0}
+.ps b{font:800 80px Syne;color:transparent;-webkit-text-stroke:1px var(--oak);display:block;line-height:1;margin-bottom:24px}
+.ps h4{font:700 22px Syne;margin-bottom:8px}
+.ps p{color:var(--mut);font-size:15px;line-height:1.6}
+.cta{min-height:100vh;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;overflow:hidden}
+.cta h2{font:800 clamp(60px,14vw,240px)/.82 Syne;letter-spacing:-.06em;text-transform:uppercase}
+.cta h2 .serif{text-transform:none;color:var(--oak)}
+.mag{display:inline-grid;place-items:center;width:200px;height:200px;border-radius:50%;background:var(--hot);color:#fff;font:700 18px Syne;margin-top:50px;text-align:center;line-height:1.2}
+.cta .row{display:flex;gap:16px;margin-top:40px;flex-wrap:wrap;justify-content:center}
+footer{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:4vw;padding:10vh 4vw 6vh;border-top:1px solid var(--line);font-size:14px;color:var(--mut);line-height:1.9}
+footer h5{font:700 13px Syne;color:var(--ink);letter-spacing:.15em;text-transform:uppercase;margin-bottom:14px}
+footer .lgf{font:800 clamp(50px,8vw,120px)/.85 Syne;letter-spacing:-.05em;color:var(--ink)}
+.wa{position:fixed;right:22px;bottom:22px;z-index:60;width:62px;height:62px;border-radius:50%;background:#25d366;display:grid;place-items:center;animation:pu 2.2s infinite}
+@keyframes pu{0%{box-shadow:0 0 0 0 rgba(37,211,102,.55)}70%{box-shadow:0 0 0 22px rgba(37,211,102,0)}100%{box-shadow:0 0 0 0 rgba(37,211,102,0)}}
+@media(max-width:900px){
+ .nl{display:none}
+ .hero{flex-direction:column;align-items:flex-start;justify-content:flex-end}
+ .hero-side{position:relative;right:auto;bottom:auto;text-align:left;margin-top:24px}
+ .stats,.proc{grid-template-columns:1fr 1fr}
+ .mats,.feat{grid-template-columns:1fr}
+ .mats .imgs{height:60vh}
+ .hz-head{flex:0 0 80vw}
+ .card{flex:0 0 78vw;height:60vh}
+ footer{grid-template-columns:1fr 1fr}
+ .gbig{text-align:left}
+}
+</style>
+</head>
+<body>
+<div id="cur"></div><div id="dot"></div>
+<div id="load">
+  <div class="pl"></div><div class="pl"></div><div class="pl"></div><div class="pl"></div><div class="pl"></div><div class="pl"></div>
+  <div class="txt">AAKAR</div><div class="cnt" id="cnt">0%</div>
+</div>
+<nav>
+  <a href="#" class="logo">AAKAR®</a>
+  <div class="nl"><a href="#products">Products</a><a href="#mats">Mats</a><a href="#reviews">Reviews</a><a href="#contact">Contact</a></div>
+  <a href="tel:+919967151382" class="pill">Call 99671 51382</a>
+</nav>
+<header class="hero">
+  <div class="hero-bg"><img src="https://aakarfloors.in/assets/product%20photos/wooden-flooring-aakar-floors-5.jpeg" alt="Wooden flooring by Aakar Floors"></div>
+  <div class="hero-grid" id="hgrid"></div>
+  <h1>
+    <span class="ln"><span>Every</span></span>
+    <span class="ln"><span>step,</span> <span class="serif">laid</span></span>
+    <span class="ln"><span>perfect.</span></span>
+  </h1>
+  <div class="hero-side">
+    <div class="rate"><b>★★★★★</b> 4.9 · 43 Google reviews</div>
+    <p>Floors, mats & surfaces for homes, offices, gyms and hospitals — supplied and fitted by the Jangid family for 25+ years.</p>
+    <a href="#contact" class="pill" data-c="GO">Free on-site quote →</a>
+  </div>
+  <div class="scroll-ind"></div>
+</header>
+<div class="mq"><div class="tr">
+  <span>Wooden Floors</span><span>Rubber Mats</span><span>SPC</span><span>PVC Carpet</span><span>Artificial Grass</span><span>Gym Tiles</span><span>Wallpaper</span><span>WPC Deck</span>
+  <span>Wooden Floors</span><span>Rubber Mats</span><span>SPC</span><span>PVC Carpet</span><span>Artificial Grass</span><span>Gym Tiles</span><span>Wallpaper</span><span>WPC Deck</span>
+</div></div>
+<section class="pad intro">
+  <span class="eb">(01) — Who we are</span>
+  <p id="words">From a single doormat to a full gym floor, we measure, supply and install — <span class="serif">with the same care</span> on day one as in our twenty-fifth year. Free site visit. Honest price. Clean finish.</p>
+</section>
+<section style="padding:0 4vw 12vh">
+  <div class="stats">
+    <div class="st"><b class="ct" data-n="25">0</b><small>Years of craftsmanship</small></div>
+    <div class="st"><b><span class="ct" data-n="4.9" data-d="1">0</span>★</b><small>Google rating</small></div>
+    <div class="st"><b class="ct" data-n="11">0</b><small>Product categories</small></div>
+    <div class="st"><b>₹<span class="ct" data-n="0">0</span></b><small>Site visit & quotation</small></div>
+  </div>
+</section>
+<section id="products" class="hz">
+  <div class="hz-track" id="track">
+    <div class="hz-head">
+      <span class="eb">(02) — Collection</span>
+      <h2 class="big">Eleven ways<br>to change a <span class="serif">room.</span></h2>
+      <p style="color:var(--mut);margin-top:24px;max-width:340px">Keep scrolling — every surface we supply and fit slides past.</p>
+    </div>
+    <a href="#contact" class="card" data-c="VIEW"><div class="im"><img src="https://aakarfloors.in/assets/product%20photos/wooden-flooring-aakar-floors-5.jpeg" alt=""></div><div class="ov"></div><span class="no">01</span><span class="tag">BESTSELLER</span><div class="tx"><h3>Wooden Flooring</h3><p>Laminate & engineered wood for warm, premium homes.</p></div></a>
+    <a href="#mats" class="card" data-c="VIEW"><div class="im"><img src="https://aakarfloors.in/assets/product%20photos/PVC-Rubber-mat-aakar-floors-1.jpeg" alt=""></div><div class="ov"></div><span class="no">02</span><div class="tx"><h3>PVC & Rubber Mats</h3><p>Anti-slip, washable mats for entrances, kitchens & industry.</p></div></a>
+    <a href="#contact" class="card" data-c="VIEW"><div class="im"><img src="https://aakarfloors.in/assets/product%20photos/spc-flooring-aakar-floors-1.jpeg" alt=""></div><div class="ov"></div><span class="no">03</span><span class="tag">WATERPROOF</span><div class="tx"><h3>SPC Flooring</h3><p>100% waterproof — kitchens, bathrooms, ground floors.</p></div></a>
+    <a href="#contact" class="card" data-c="VIEW"><div class="im"><img src="https://aakarfloors.in/assets/more%20product%20photos/gym-flooring-tiles.jpeg" alt=""></div><div class="ov"></div><span class="no">04</span><div class="tx"><h3>Gym Flooring</h3><p>Shock-absorbing rubber tiles that take the heaviest drops.</p></div></a>
+    <a href="#contact" class="card" data-c="VIEW"><div class="im"><img src="https://aakarfloors.in/assets/product%20photos/office-carpet-aakar-floors-2.jpeg" alt=""></div><div class="ov"></div><span class="no">05</span><div class="tx"><h3>Office Carpets</h3><p>Carpet tiles that quiet a busy floor.</p></div></a>
+    <a href="#contact" class="card" data-c="VIEW"><div class="im"><img src="https://aakarfloors.in/assets/product%20photos/pvc-carpet-roll-aakar-floors-2.jpeg" alt=""></div><div class="ov"></div><span class="no">06</span><div class="tx"><h3>PVC Carpet Rolls</h3><p>Budget-friendly, easy to clean, quick to lay.</p></div></a>
+    <a href="#contact" class="card" data-c="VIEW"><div class="im"><img src="https://aakarfloors.in/assets/product%20photos/vertical-wall-grass-aakar-floors-1.jpeg" alt=""></div><div class="ov"></div><span class="no">07</span><div class="tx"><h3>Artificial & Wall Grass</h3><p>Balconies, terraces and green walls — zero watering.</p></div></a>
+    <a href="#contact" class="card" data-c="VIEW"><div class="im"><img src="https://aakarfloors.in/assets/product%20photos/hospital-flooring-aakar-floors.jpeg" alt=""></div><div class="ov"></div><span class="no">08</span><div class="tx"><h3>Hospital Flooring</h3><p>Seamless, hygienic vinyl for clinics and wards.</p></div></a>
+    <a href="#contact" class="card" data-c="VIEW"><div class="im"><img src="https://aakarfloors.in/assets/product%20photos/wallpaper-1.jpeg" alt=""></div><div class="ov"></div><span class="no">09</span><div class="tx"><h3>Custom Wallpaper</h3><p>Printed to your design, any wall size.</p></div></a>
+    <a href="#contact" class="card" data-c="VIEW"><div class="im"><img src="https://aakarfloors.in/assets/product%20photos/glass-film-aakar-2.jpeg" alt=""></div><div class="ov"></div><span class="no">10</span><div class="tx"><h3>Glass Film</h3><p>Frosted, privacy and branded films for glass.</p></div></a>
+    <a href="#contact" class="card" data-c="VIEW"><div class="im"><img src="https://aakarfloors.in/assets/more%20product%20photos/wpc-deck-flooring%20(2).jpeg" alt=""></div><div class="ov"></div><span class="no">11</span><div class="tx"><h3>WPC Decking</h3><p>Termite-proof outdoor decks that last.</p></div></a>
+  </div>
+</section>
+<section id="mats" class="pad mats">
+  <div class="imgs">
+    <div class="a reveal-img"><img src="https://aakarfloors.in/assets/product%20photos/PVC-Rubber-mat-aakar-floors-1.jpeg" alt="Rubber mats"></div>
+    <div class="b reveal-img"><img src="https://aakarfloors.in/assets/more%20product%20photos/gym-flooring-tiles.jpeg" alt="Gym tiles"></div>
+  </div>
+  <div>
+    <span class="eb">(03) — Mats, our speciality</span>
+    <h2 class="big">Mats that <span class="serif">grip,</span> last & look good.</h2>
+    <ul>
+      <li>PVC coil & entrance mats <span>Homes · shops · lobbies</span></li>
+      <li>Rubber gym tiles <span>Heavy-duty</span></li>
+      <li>Anti-fatigue & industrial mats <span>Factories · kitchens</span></li>
+      <li>Artificial grass mats <span>Balconies · play areas</span></li>
+      <li>Custom-size cut mats <span>Any shape, any room</span></li>
+    </ul>
+    <a href="https://wa.me/919967151382?text=Hi%2C%20I%20need%20mats%20-%20please%20share%20options" class="pill" style="margin-top:34px" data-c="ASK">Ask for mat catalogue →</a>
+  </div>
+</section>
+<section id="reviews" class="pad" style="padding-left:0;padding-right:0">
+  <div class="feat" style="padding:0 4vw">
+    <div>
+      <span class="eb">(04) — Straight from Google</span>
+      <blockquote>“They worked <em>day and night</em> to hit a 3-day target — checked the finishing, then left. I'd give them <em>10 stars.</em>”</blockquote>
+      <p style="color:var(--mut);margin-top:18px">— Joslyn Estibeiro, Google review</p>
+    </div>
+    <div class="gbig"><b>4.9</b><div>★★★★★</div><p style="color:var(--mut)">43 reviews on Google Maps</p></div>
+  </div>
+  <div class="rv-wrap">
+    <div class="rv-row" id="r1"></div>
+    <div class="rv-row rev" id="r2"></div>
+  </div>
+</section>
+<section class="pad" style="padding-top:4vh">
+  <span class="eb">(05) — Trusted by</span>
+  <div class="cl" style="margin:0 -4vw"><div class="tr" id="logos"></div></div>
+</section>
+<section class="pad" style="padding-top:4vh">
+  <span class="eb">(06) — How it works</span>
+  <h2 class="big" style="margin-bottom:8vh">Call today. <span class="serif">Walk on it</span> tomorrow.</h2>
+  <div class="proc">
+    <div class="ps"><b>01</b><h4>Call / WhatsApp</h4><p>Tell us the room, size and look you want.</p></div>
+    <div class="ps"><b>02</b><h4>Free site visit</h4><p>We measure and bring real samples to feel.</p></div>
+    <div class="ps"><b>03</b><h4>Clear quote</h4><p>Per sq.ft. price with fitting, GST bill.</p></div>
+    <div class="ps"><b>04</b><h4>Clean install</h4><p>Most rooms finished within a day.</p></div>
+  </div>
+</section>
+<section id="contact" class="cta pad">
+  <span class="eb">(07) — Let's begin</span>
+  <h2>Your floor<br><span class="serif">starts</span> here.</h2>
+  <a href="https://wa.me/919967151382?text=Hi%20Aakar%20Floors%2C%20I%20want%20a%20free%20site%20visit" class="mag" id="mag">Book free<br>site visit</a>
+  <div class="row">
+    <a href="tel:+919967151382" class="pill">Ganpat Jangid · 99671 51382</a>
+    <a href="tel:+919024181206" class="pill">Kishan Jangid · 90241 81206</a>
+  </div>
+</section>
+<footer>
+  <div><div class="lgf">AAKAR<br>FLOORS</div><p style="margin-top:20px">Gavri & Gayatri Enterprises · GST registered</p></div>
+  <div><h5>Visit</h5>Shop no. 66, TMC Punarvasan,<br>Ghodbunder Rd, Kasarvadavali,<br>Thane West 400615</div>
+  <div><h5>Hours</h5>Mon – Sun<br>8:30 AM – 10:00 PM</div>
+  <div><h5>Contact</h5><a href="mailto:aakarfloors@gmail.com">aakarfloors@gmail.com</a><br><a href="https://maps.app.goo.gl/qNCtFz86KumfUMxWA">Google Maps →</a><br>Thane · Mumbai · Pune</div>
+</footer>
+<a class="wa" href="https://wa.me/919967151382" aria-label="WhatsApp"><svg width="30" height="30" viewBox="0 0 24 24" fill="#fff"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2z"/></svg></a>
+<script>
+var R=[
+["Joslyn Estibeiro","Mr Ganpat is honest, dedicated and precise. They worked till midnight to meet a 3-day target in a remote location — and were very cost effective.",5,1],
+["Puneet Adnani","Very professional team — wooden panel work in Karjat and Igatpuri. Good quality product and very reasonable prices.",5,0],
+["Monish Rawal","Excellent quality and wonderful service. Latest designs and varieties, top-notch material.",5,0],
+["Nimissha Maheshkar","Extraordinary work carried out in a very professional way. Truly exceptional.",5,1],
+["Charles DCruz","Absolutely professional and customer-centric approach in their work.",5,0],
+["Umedaram Suthar","Fast and cost-efficient work.",5,0],
+["Yadav Ankit","Great and timely service.",5,0],
+["ANSH Construction","Very good quality & service 👍",5,0],
+["Naresh Mistry","Quality work and experienced workmanship.",4,0],
+["Arjun Gupta","Good job at a low price.",5,1],
+["CA & Trader","Nice product with better quality and standard.",5,0],
+["Himesh Shah","Good service.",4,0]
+];
+var card=function(r){return '<div class="rc '+(r[3]?'hl':'')+'"><div class="s">'+'★'.repeat(r[2])+'☆'.repeat(5-r[2])+'</div><q>'+r[1]+'</q><div class="who"><div class="av">'+r[0][0]+'</div><div>'+r[0]+'<small>Google review</small></div></div></div>'};
+var h1=R.slice(0,6).map(card).join(''),h2=R.slice(6).map(card).join('');
+document.getElementById('r1').innerHTML=h1+h1;document.getElementById('r2').innerHTML=h2+h2;
+var lg='';for(var i=1;i<=13;i++)lg+='<div class="lg"><img src="https://aakarfloors.in/assets/client%20logos/client-1%20('+i+').jpeg" alt="Client '+i+'" onerror="this.parentNode.style.display=\'none\'"></div>';
+document.getElementById('logos').innerHTML=lg+lg;
+var g='';for(var j=0;j<40;j++)g+='<i></i>';document.getElementById('hgrid').innerHTML=g;
+var wp=document.getElementById('words');
+var wrap=function(t){return t.split(' ').map(function(w){return w?'<span class="w">'+w+'</span>':''}).join(' ')};
+wp.innerHTML=Array.prototype.map.call(wp.childNodes,function(n){return n.nodeType==3?wrap(n.textContent):'<span class="serif">'+wrap(n.textContent)+'</span>'}).join('');
+var cur=document.getElementById('cur'),dot=document.getElementById('dot');
+var mx=innerWidth/2,my=innerHeight/2,cx=mx,cy=my;
+addEventListener('mousemove',function(e){mx=e.clientX;my=e.clientY;dot.style.transform='translate('+(mx-3)+'px,'+(my-3)+'px)'});
+(function lp(){cx+=(mx-cx)*.15;cy+=(my-cy)*.15;cur.style.transform='translate('+(cx-cur.offsetWidth/2)+'px,'+(cy-cur.offsetHeight/2)+'px)';requestAnimationFrame(lp)})();
+document.querySelectorAll('a,[data-c]').forEach(function(el){
+ el.addEventListener('mouseenter',function(){cur.classList.add('big');cur.textContent=el.dataset.c||''});
+ el.addEventListener('mouseleave',function(){cur.classList.remove('big');cur.textContent=''});
+});
+var mag=document.getElementById('mag');
+mag.addEventListener('mousemove',function(e){var b=mag.getBoundingClientRect();gsap.to(mag,{x:(e.clientX-b.left-b.width/2)*.4,y:(e.clientY-b.top-b.height/2)*.4,duration:.4})});
+mag.addEventListener('mouseleave',function(){gsap.to(mag,{x:0,y:0,duration:.7,ease:'elastic.out(1,.4)'})});
+gsap.registerPlugin(ScrollTrigger);
+var c={v:0},cnt=document.getElementById('cnt');
+var tl=gsap.timeline();
+tl.from('#load .pl',{scaleX:0,stagger:.08,duration:.6,ease:'power3.out'})
+  .to(c,{v:100,duration:1.2,ease:'power1.inOut',onUpdate:function(){cnt.textContent=Math.round(c.v)+'%'}},0)
+  .to('#load .pl',{xPercent:105,stagger:.06,duration:.7,ease:'power3.in'},'+=.1')
+  .to('#load .txt,#load .cnt',{opacity:0,duration:.3},'<')
+  .set('#load',{display:'none'})
+  .to('#hgrid i',{scale:0,duration:.6,stagger:{each:.015,from:'random'},ease:'power2.in'},'-=.2')
+  .from('.hero h1 .ln > span',{yPercent:110,duration:1,stagger:.1,ease:'power4.out'},'-=.4')
+  .from('.hero-side > *',{y:30,opacity:0,stagger:.1,duration:.8},'-=.6');
+gsap.to('.hero-bg',{yPercent:15,scale:1.08,ease:'none',scrollTrigger:{trigger:'.hero',start:'top top',end:'bottom top',scrub:true}});
+gsap.to('.hero h1',{yPercent:-30,opacity:.2,ease:'none',scrollTrigger:{trigger:'.hero',start:'top top',end:'bottom top',scrub:true}});
+gsap.to('#words .w',{opacity:1,stagger:.05,ease:'none',scrollTrigger:{trigger:'.intro',start:'top 75%',end:'bottom 45%',scrub:true}});
+document.querySelectorAll('.ct').forEach(function(el){var n=+el.dataset.n,d=+el.dataset.d||0,o={v:0};
+ ScrollTrigger.create({trigger:el,start:'top 85%',once:true,onEnter:function(){gsap.to(o,{v:n,duration:2,ease:'power3.out',onUpdate:function(){el.textContent=o.v.toFixed(d)}})}})});
+var track=document.getElementById('track');
+var dist=function(){return track.scrollWidth-innerWidth+innerWidth*.04};
+gsap.to(track,{x:function(){return -dist()},ease:'none',scrollTrigger:{trigger:'.hz',start:'top top',end:function(){return '+='+dist()},pin:true,scrub:1,invalidateOnRefresh:true}});
+gsap.utils.toArray('.reveal-img').forEach(function(el,i){gsap.to(el,{clipPath:'inset(0% 0 0 0)',duration:1.4,ease:'power4.inOut',delay:i*.25,scrollTrigger:{trigger:'.mats',start:'top 65%'}})});
+gsap.from('.mats li',{x:-40,opacity:0,stagger:.1,scrollTrigger:{trigger:'.mats ul',start:'top 80%'}});
+gsap.from('.ps',{y:80,opacity:0,stagger:.15,duration:1,scrollTrigger:{trigger:'.proc',start:'top 80%'}});
+gsap.from('.cta h2',{scale:.7,opacity:0,ease:'none',scrollTrigger:{trigger:'.cta',start:'top 90%',end:'center center',scrub:true}});
+gsap.from('.gbig b',{yPercent:60,opacity:0,duration:1.2,ease:'power4.out',scrollTrigger:{trigger:'.feat',start:'top 75%'}});
+gsap.utils.toArray('.big').forEach(function(el){gsap.from(el,{y:60,opacity:0,duration:1.1,ease:'power3.out',scrollTrigger:{trigger:el,start:'top 85%'}})});
+</script>
+</body>
+</html>
