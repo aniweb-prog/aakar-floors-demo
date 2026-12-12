@@ -18,7 +18,7 @@ var ORDER=['wooden-flooring','pvc-rubber-mat','spc-flooring','gym-sports-floorin
 var css='#pm{position:fixed;inset:0;z-index:150;visibility:hidden}'+
 '#pm.on{visibility:visible}'+
 '#pm .bk{position:absolute;inset:0;background:rgba(5,3,2,.75);backdrop-filter:blur(8px);opacity:0}'+
-'#pm .sh{position:absolute;left:0;right:0;bottom:0;height:94vh;background:#0e0b08;border-radius:28px 28px 0 0;overflow-y:auto;transform:translateY(100%);border-top:1px solid rgba(243,234,219,.15)}'+
+'#pm .sh{position:absolute;left:0;right:0;bottom:0;height:94vh;background:#0e0b08;border-radius:28px 28px 0 0;overflow-y:auto;border-top:1px solid rgba(243,234,219,.15)}'+
 '#pm .x{position:sticky;top:18px;float:right;margin:18px 22px 0 0;width:52px;height:52px;border-radius:50%;background:#f3eadb;color:#0e0b08;border:0;font:700 22px Syne;cursor:pointer;z-index:3;transition:transform .3s}'+
 '#pm .x:hover{transform:rotate(90deg)}'+
 '#pm .hd{position:relative;height:62vh;overflow:hidden}'+
